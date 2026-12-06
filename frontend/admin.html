@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f2d4d">
+  <title>TCUS Wydarzenia — panel organizatora</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+  <header class="topbar admin-bar">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" class="logo">
+      <div>
+        <h1>Panel organizatora</h1>
+        <p>TCUS Wydarzenia — zarządzanie zapisami</p>
+      </div>
+    </div>
+    <button id="logout" class="btn danger small hidden">Wyloguj</button>
+  </header>
+
+  <main class="container">
+    <section id="login-view" class="card login-card">
+      <h2>Dostęp</h2>
+      <p class="muted">Podaj sekret organizatora (<code>ORGANIZER_SECRET</code> z konfiguracji backendu). Sekret pozostaje w tej przeglądarce do momentu wylogowania.</p>
+      <form id="login-form">
+        <label for="secret">Sekret organizatora</label>
+        <input id="secret" type="password" required autocomplete="current-password">
+        <button class="btn block" type="submit" style="margin-top:14px">Zaloguj</button>
+      </form>
+      <p id="login-error" class="error-msg hidden"></p>
+    </section>
+
+    <div id="panel-view" class="hidden">
+      <nav class="admin-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="wydarzenia">Wydarzenia</button>
+        <button class="tab-btn" data-tab="zapisy">Zapisy</button>
+        <button class="tab-btn" data-tab="arkusze">Arkusze Google</button>
+        <button class="tab-btn" data-tab="kopie">Kopie zapasowe</button>
+      </nav>
+
+      <section id="tab-wydarzenia" class="tab">
+        <div class="card">
+          <h2 id="event-form-title">Nowe wydarzenie</h2>
+          <form id="event-form">
+            <input type="hidden" id="e-id">
+            <div class="row">
+              <div>
+                <label for="e-title">Tytuł *</label>
+                <input id="e-title" required>
+              </div>
+              <div>
+                <label for="e-capacity">Limit miejsc</label>
+                <input id="e-capacity" type="number" min="1" value="20">
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="e-date">Data (dd/mm/yyyy) *</label>
+                <input id="e-date" placeholder="15/12/2026" required pattern="\d{2}/\d{2}/\d{4}">
+              </div>
+              <div>
+                <label for="e-time">Godzina</label>
+                <input id="e-time" placeholder="17:00" value="17:00">
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="e-location">Miejsce</label>
+                <input id="e-location" value="TCUS, ul. Konopnickiej 13/1">
+              </div>
+              <div>
+                <label for="e-audience">Dla kogo</label>
+                <input id="e-audience" value="Wszyscy">
+              </div>
+            </div>
+            <label for="e-description">Opis</label>
+            <textarea id="e-description" rows="4"></textarea>
+            <label class="check">
+              <input type="checkbox" id="e-notify"> Wyślij informację o nowym wydarzeniu do wszystkich zapisanych
+            </label>
+            <div class="row">
+              <button class="btn" type="submit">Zapisz wydarzenie</button>
+              <button class="btn secondary" type="button" id="event-form-reset">Wyczyść formularz</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Wydarzenia</h2>
+          <div class="table-wrap"><table id="events-table">
+            <thead><tr><th>Tytuł</th><th>Data</th><th>Miejsce</th><th>Limit</th><th>Zapisy</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section id="tab-zapisy" class="tab hidden">
+        <div class="card">
+          <h2>Ręczne dopisanie (zapis telefoniczny)</h2>
+          <form id="manual-form">
+            <div class="row">
+              <div>
+                <label for="m-event">Wydarzenie *</label>
+                <select id="m-event" required></select>
+              </div>
+              <div>
+                <label for="m-seats">Liczba osób</label>
+                <input id="m-seats" type="number" min="1" max="6" value="1">
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="m-name">Imię i nazwisko *</label>
+                <input id="m-name" required>
+              </div>
+              <div>
+                <label for="m-phone">Telefon</label>
+                <input id="m-phone" type="tel">
+              </div>
+            </div>
+            <label for="m-email">E-mail (opcjonalnie — jeśli podany, dostanie potwierdzenie)</label>
+            <input id="m-email" type="email">
+            <label class="check">
+              <input type="checkbox" id="m-reserve"> Wpisz od razu na listę rezerwową
+            </label>
+            <button class="btn" type="submit" style="margin-top:12px">Dopisz osobę</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Wszystkie zapisy</h2>
+          <p class="muted"><label class="inline">Filtruj statusem:
+            <select id="regs-filter">
+              <option value="">wszystkie</option>
+              <option value="confirmed">potwierdzone</option>
+              <option value="reserve">rezerwowe</option>
+              <option value="cancelled">anulowane</option>
+            </select>
+          </label></p>
+          <div class="table-wrap"><table id="regs-table">
+            <thead><tr><th>ID</th><th>Wydarzenie</th><th>Osoba</th><th>Kontakt</th><th>Os.</th><th>Status</th><th>Źródło</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section id="tab-arkusze" class="tab hidden">
+        <div class="card">
+          <h2>Podgląd arkusza Google</h2>
+          <p class="muted">Dane wprost z Google Sheets: „Lista gości", „Lista rezerwowa", „Wydarzenia". Tu możesz też ręcznie korygować wpisy — bezpośrednio w arkuszu (link w sekcji Kopie zapasowe).</p>
+          <div class="row">
+            <select id="sheet-select">
+              <option value="goscie">Lista gości</option>
+              <option value="rezerwowa">Lista rezerwowa</option>
+              <option value="wydarzenia">Wydarzenia</option>
+            </select>
+            <button class="btn" id="sheet-load">Pokaż</button>
+          </div>
+          <div id="sheet-preview" class="sheet-preview muted">Wybierz arkusz i kliknij „Pokaż".</div>
+        </div>
+      </section>
+
+      <section id="tab-kopie" class="tab hidden">
+        <div class="card">
+          <h2>Kopie zapasowe na Dysku Google</h2>
+          <p class="muted">Automatyczna kopia całego arkusza (.xlsx) i listy wydarzeń (JSON) powstaje codziennie o 23:00. Poniżej możesz utworzyć kopię na żądanie i przejrzeć archiwum.</p>
+          <button class="btn" id="backup-now">Utwórz kopię teraz</button>
+          <div id="backup-list" class="muted" style="margin-top:14px">Ładowanie…</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

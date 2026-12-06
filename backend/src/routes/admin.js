@@ -149,6 +149,15 @@ router.get('/registrations', async (req, res) => {
   res.json({ registrations: store.loadRegistrations() });
 });
 
+router.get('/backups', async (req, res) => {
+  try {
+    const files = await driveSvc.listBackups(30);
+    res.json(files.map((f) => ({ id: f.id, name: f.name, createdTime: f.createdTime, webViewLink: f.webViewLink })));
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 router.get('/sheets/backup', async (req, res) => {
   try {
     const backup = await driveSvc.backupSheetsToDrive();

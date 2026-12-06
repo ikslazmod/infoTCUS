@@ -69,10 +69,22 @@ npm start                  # http://localhost:3000 — PWA i API pod jednym adre
 | PUT/DELETE | `/api/admin/events/:id` | edycja / usunięcie (synchronizacja z kalendarzem) |
 | POST | `/api/admin/registrations/manual` | ręczne dopisanie osoby (np. zapis telefoniczny) |
 | GET | `/api/admin/registrations` | pełna lista zapisów |
+| GET | `/api/admin/backups` | lista kopii zapasowych na Dysku Google |
 | GET | `/api/admin/sheets/backup` | ręczna kopia arkusza na Dysk Google |
 | GET | `/api/admin/sheets/preview/:sheet` | podgląd arkusza (goscie / rezerwowa / wydarzenia) |
 
 Endpointy `/api/admin/*` wymagają nagłówka `X-Organizer-Secret` (zmienna `ORGANIZER_SECRET`).
+
+## Panel administracyjny (przeglądarka)
+
+Pod adresem **`/admin.html`** działa panel organizatora (strona nieindeksowana, niewidoczna w PWA dla mieszkańców):
+
+- **Wydarzenia** — tworzenie (z integracją z Kalendarzem Google i opcjonalnym mailingiem do zapisanych), edycja, usuwanie, otwieranie/zamykanie zapisów
+- **Zapisy** — pełna lista z filtrami statusu + formularz ręcznego dopisywania osób zapisanych telefonicznie (z ewentualnym wpisaniem od razu na listę rezerwową)
+- **Arkusze Google** — podgląd „Listy gości", „Listy rezerwowej" i „Wydarzeń" wprost z Sheets
+- **Kopie zapasowe** — tworzenie kopii na żądanie i lista archiwum z linkami do Dysku Google
+
+Dostęp: sekret `ORGANIZER_SECRET` (trzymany w `sessionStorage` przeglądarki do wylogowania). Ścieżki admina są wykluczone z cache service workera.
 
 ## Źródło danych startowych
 
