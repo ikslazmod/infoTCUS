@@ -1,4 +1,4 @@
-const CACHE = 'tcus-wydarzenia-v1';
+const CACHE = 'tcus-wydarzenia-v2';
 const CORE = [
   './index.html',
   './manifest.webmanifest',
@@ -26,6 +26,9 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
+  if (url.pathname.startsWith('/api/admin') || url.pathname.includes('admin')) {
+    return;
+  }
   if (url.pathname.startsWith('/api/')) {
     event.respondWith(
       fetch(event.request)

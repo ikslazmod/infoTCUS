@@ -48,7 +48,14 @@ WantedBy=multi-user.target
 
 ## 4. Praca organizatora (na start)
 
-Tworzenie wydarzenia (np. z `curl` lub prostego panelu):
+Panel organizatora dostępny jest pod adresem **`/admin.html`** (logowanie sekretem `ORGANIZER_SECRET`):
+
+- zakładka **Wydarzenia** — tworzenie i edycja wydarzeń (automatycznie: Kalendarz Google, zakładka „Wydarzenia" w Sheets, opcjonalny mailing do zapisanych), otwieranie/zamykanie zapisów, usuwanie;
+- zakładka **Zapisy** — lista wszystkich zapisów z filtrami oraz ręczne dopisywanie osób zapisanych telefonicznie;
+- zakładka **Arkusze Google** — podgląd „Listy gości", „Listy rezerwowej" i „Wydarzeń";
+- zakładka **Kopie zapasowe** — kopia na żądanie i archiwum z linkami do Dysku Google.
+
+Te same operacje można wykonywać z wiersza poleceń, np.:
 
 ```bash
 curl -X POST https://wydarzenia.tcus.torun.pl/api/admin/events \
@@ -68,7 +75,7 @@ curl -X POST https://wydarzenia.tcus.torun.pl/api/admin/events \
 
 Skutek: wydarzenie w Kalendarzu Google, wiersz w zakładce „Wydarzenia" w Sheets, mailing do zapisanych osób, pozycja w aplikacji.
 
-Ręczne dopisanie osoby zapisanej telefonicznie:
+Ręczne dopisanie osoby zapisanej telefonicznie (równoważne formularzowi w panelu):
 
 ```bash
 curl -X POST https://wydarzenia.tcus.torun.pl/api/admin/registrations/manual \
@@ -80,7 +87,7 @@ curl -X POST https://wydarzenia.tcus.torun.pl/api/admin/registrations/manual \
 ## 5. Bezpieczeństwo i RODO
 
 - `.env` i `secrets/` nigdy nie trafiają do repo (`.gitignore`).
-- Panel organizatora chroniony `X-Organizer-Secret`; przy publicznym wdrożeniu dodatkowo ogranicz `/api/admin/*` w nginx do sieci TCUS lub VPN.
+- Panel organizatora (strona `/admin.html` i `/api/admin/*`) chroniony `X-Organizer-Secret`; przy publicznym wdrożeniu dodatkowo ogranicz `/admin.html` i `/api/admin/*` w nginx do sieci TCUS lub VPN.
 - W aplikacji zbierane są wyłącznie: imię i nazwisko, e-mail, (opcjonalnie) telefon i liczba osób — minimalizacja danych do celu zapisów. Dane przechowywane w Google Workspace TCUS (umowa powierzenia RODO z Google). Rekomendowane: dodanie w zakładce „Informacje" klauzuli informacyjnej IOD miasta Torunia przed uruchomieniem produkcyjnym.
 - Kopie zapasowe: codzienne na Dysku Google; retencję ustal organizacyjnie (np. 12 miesięcy).
 
